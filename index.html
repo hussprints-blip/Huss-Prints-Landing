@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Postcard Advertising | Shared EDDM Mailers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a6ba6 0%, #e86a2a 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #e67e22;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #1a6ba6;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1a6ba6, #e86a2a);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .postcard-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .postcard-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid #f39c12;
+        }
+
+        .postcard-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1a6ba6;
+        }
+
+        .postcard-card p {
+            margin-bottom: 20px;
+        }
+
+        .postcard-card a {
+            color: #e86a2a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .postcard-card a:hover {
+            text-decoration: underline;
+        }
+
+        .features {
+            max-width: 700px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .column-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .column-card.good {
+            border-top: 4px solid #27ae60;
+        }
+
+        .column-card.not-good {
+            border-top: 4px solid #c0392b;
+        }
+
+        .column-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .column-card ul {
+            list-style: none;
+        }
+
+        .column-card ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .good ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .not-good ul li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #c0392b;
+            font-weight: 700;
+        }
+
+        .info-box {
+            max-width: 800px;
+            margin: 40px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #f39c12;
+        }
+
+        .info-box p {
+            margin-bottom: 15px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .expectations {
+            max-width: 800px;
+            margin: 40px auto 0;
+            background: #fff3cd;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .expectations h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: #856404;
+        }
+
+        .expectations ul {
+            list-style: none;
+        }
+
+        .expectations li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #856404;
+        }
+
+        .expectations li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #1a6ba6 0%, #e86a2a 100%);
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .postcard-options {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Affordable Local Postcard Advertising for Small Businesses</h1>
+            <p>Reach 5,000+ local households with shared postcard mailers delivered via USPS Every Door Direct Mail</p>
+            <a href="mailto:hussprints@gmail.com?subject=Request for Info & Availability&body=Hi, I'm interested in learning more about your local postcard advertising service. Please send me information about availability and pricing for my business." class="cta-button">Request Info & Availability</a>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Format</h3>
+                    <p>Select either the standard oversized postcard (6" x 11") or the large-format postcard (9" x 12") for your ad placement.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Submit & Approve</h3>
+                    <p>Your ad design is either created or submitted by you, then reviewed and approved before production begins.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Print & Mail</h3>
+                    <p>Cards are professionally printed and mailed to 5,000+ local households using USPS Every Door Direct Mail.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Proof of Mailing</h3>
+                    <p>You receive documentation confirming your campaign has been delivered to the targeted households.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Receive Responses</h3>
+                    <p>As households receive your postcard, customers begin contacting your business, visiting your location, or taking action on your offer.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>Scale Your Reach</h3>
+                    <p>Maximize your local presence by scheduling regular mailings. Consistent exposure builds brand recognition and drives sustained customer growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Postcard Options</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 20px;">Both formats are shared mailers featuring multiple local businesses. Your ad shares space with other advertisers, making this an affordable way to reach thousands of households.</p>
+            <div class="postcard-options">
+                <div class="postcard-card">
+                    <h3>Standard Oversized</h3>
+                    <p><strong>6" x 11"</strong></p>
+                    <p>A proven format that fits comfortably in mailboxes and provides clear visibility for your business message.</p>
+                    <a href="https://www.canva.com/design/DAG9-N37vA4/GLXuWhl_XErwAZ9zwoJHEQ/view?utm_content=DAG9-N37vA4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h0360a8fa9a" target="_blank">View 6" x 11" Template →</a>
+                </div>
+                <div class="postcard-card">
+                    <h3>Large-Format</h3>
+                    <p><strong>9" x 12"</strong></p>
+                    <p>Maximum impact with a larger canvas for your ad. Stands out in the mail and provides additional space for messaging.</p>
+                    <a href="https://www.canva.com/design/DAG9-FDPBGU/ofximykeeg6b75Z_28CcPw/view?utm_content=DAG9-FDPBGU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h145e7ede90" target="_blank">View 9" x 12" Template →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>What You Get</h2>
+            <div class="features">
+                <ul>
+                    <li>One ad placement on a professionally designed shared postcard</li>
+                    <li>Delivery to 5,000+ local households in your target area</li>
+                    <li>USPS Every Door Direct Mail service</li>
+                    <li>Proof of mailing documentation</li>
+                    <li>Fixed-format advertising with clear specifications</li>
+                    <li>No complicated setup or ongoing management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Is This Right for Your Business?</h2>
+            <div class="two-column">
+                <div class="column-card good">
+                    <h3>Good Fit For</h3>
+                    <ul>
+                        <li>Local service businesses (plumbers, electricians, landscapers)</li>
+                        <li>Restaurants and food establishments</li>
+                        <li>Retail stores with physical locations</li>
+                        <li>Home improvement and contractors</li>
+                        <li>Auto services and repair shops</li>
+                        <li>Businesses seeking neighborhood brand awareness</li>
+                        <li>Services with repeat-visit potential</li>
+                    </ul>
+                </div>
+                <div class="column-card not-good">
+                    <h3>Not a Good Fit For</h3>
+                    <ul>
+                        <li>Online-only businesses with no local presence</li>
+                        <li>Businesses requiring guaranteed leads or sales</li>
+                        <li>Services with very narrow or niche audiences</li>
+                        <li>High-ticket items requiring extensive education</li>
+                        <li>Businesses expecting immediate ROI tracking</li>
+                        <li>Those uncomfortable with shared advertising space</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Pricing Philosophy</h2>
+            <div class="info-box">
+                <p>Our pricing is straightforward and designed to reflect the realistic value of local exposure advertising. Costs vary based on several factors:</p>
+                <p><strong>Industry:</strong> Different business categories have different price points based on typical customer value and competition.</p>
+                <p><strong>Postcard Format:</strong> The 6" x 11" and 9" x 12" formats have different production and mailing costs.</p>
+                <p><strong>Ad Size & Placement:</strong> Your specific ad size and position on the shared postcard affects pricing.</p>
+                <p>We do not publish standard pricing because each campaign is tailored to your business type and chosen format. Contact us to discuss availability and receive a custom quote for your business.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Important Expectations</h2>
+            <div class="expectations">
+                <h3>Please understand before inquiring:</h3>
+                <ul>
+                    <li>This is awareness and exposure advertising. We do not guarantee leads, calls, or sales.</li>
+                    <li>Results vary significantly by industry, offer, and local market conditions.</li>
+                    <li>Each mailing requires minimum advertiser participation to proceed.</li>
+                    <li>Campaigns may be delayed or rescheduled if minimum participation is not met.</li>
+                    <li>This is not performance marketing. Success depends on your offer, brand, and market fit.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Trust & Process</h2>
+            <div class="info-box">
+                <p><strong>Payment Before Printing:</strong> Full payment is collected before your postcard goes to print. This ensures commitment from all advertisers and smooth campaign execution.</p>
+                <p><strong>Proof of Mailing:</strong> After your campaign launches, you receive documentation from USPS confirming delivery to the targeted households.</p>
+                <p>We operate transparently and professionally. Our goal is to provide reliable, affordable local advertising without surprises or hidden terms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Reach Your Local Market?</h2>
+            <p>Contact us to check current availability, discuss your business, and receive pricing for your industry and preferred postcard format.</p>
+            <a href="mailto:hussprints@gmail.com?subject=Get Started with Postcard Advertising&body=Hi, I'm ready to get started with your local postcard advertising. Please contact me to discuss my business and available options." class="cta-button">Get Started Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Huss Prints. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
